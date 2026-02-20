@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مرحباً بك</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 2.2em;
+        }
+        
+        .gender-select {
+            margin: 20px 0;
+        }
+        
+        .gender-btn {
+            width: 120px;
+            height: 120px;
+            margin: 10px;
+            border: 3px solid #ddd;
+            border-radius: 20px;
+            background: white;
+            font-size: 3em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .gender-btn:hover {
+            transform: scale(1.1);
+            border-color: #667eea;
+        }
+        
+        .gender-btn.selected {
+            border-color: #667eea;
+            background: #f0f0ff;
+            transform: scale(1.05);
+        }
+        
+        .gender-label {
+            display: block;
+            margin-top: 10px;
+            font-size: 1.2em;
+            color: #666;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #764ba2;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .welcome-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1em;
+            text-align: center;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        /* صفحة الترحيب المكثفة */
+        .mega-welcome {
+            display: none;
+            animation: celebration 1s;
+        }
+        
+        @keyframes celebration {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .confetti {
+            font-size: 2em;
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .welcome-messages {
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .welcome-msg {
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border-radius: 10px;
+            font-size: 1.1em;
+            animation: slideIn 0.5s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .name-highlight {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .emoji-big {
+            font-size: 4em;
+            margin: 10px;
+        }
+        
+        .back-btn {
+            background: #ddd;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="main-container">
+        
+        <!-- الصفحة الرئيسية -->
+        <div id="main-page">
+            <div class="emoji-big">🎉</div>
+            <h1>مرحباً بك!</h1>
+            <p>اختر نوعك أولاً:</p>
+            
+            <div class="gender-select" id="gender-section">
+                <button class="gender-btn" onclick="selectGender('boy')" id="btn-boy">
+                    👦
+                    <span class="gender-label">ولد</span>
+                </button>
+                <button class="gender-btn" onclick="selectGender('girl')" id="btn-girl">
+                    👧
+                    <span class="gender-label">بنت</span>
+                </button>
+            </div>
+            
+            <div id="entry-buttons" class="hidden">
+                <p id="welcome-gender" style="font-size:1.3em; color:#667eea; margin:15px 0;"></p>
+                <button class="btn btn-primary" onclick="showForm('simple')">
+                    دخول بالاسم فقط 👤
+                </button>
+                <button class="btn btn-secondary" onclick="showForm('full')">
+                    دخول كامل 📝
+                </button>
+            </div>
+        </div>
+
+        <!-- نموذج الاسم فقط -->
+        <div id="simple-form" class="form-section">
+            <div id="simple-emoji" class="emoji-big">👦</div>
+            <h2 id="simple-title" class="welcome-title">أهلاً يا بطل!</h2>
+            <input type="text" id="simple-name" placeholder="اكتب اسمك هنا">
+            <button class="btn btn-primary" onclick="submitSimple()">
+                دخول 🚀
+            </button>
+            <button class="btn back-btn" onclick="goBack()">
+                رجوع ↩️
+            </button>
+        </div>
+
+        <!-- نموذج كامل -->
+        <div id="full-form" class="form-section">
+            <div id="full-emoji" class="emoji-big">👦</div>
+            <h2 id="full-title" class="welcome-title">أهلاً يا بطل!</h2>
+            <input type="text" id="full-name" placeholder="الاسم">
+            <input type="email" id="full-email" placeholder="الإيميل">
+            <button class="btn btn-secondary" onclick="submitFull()">
+                دخول 🚀
+            </button>
+            <button class="btn back-btn" onclick="goBack()">
+                رجوع ↩️
+            </button>
+        </div>
+
+        <!-- صفحة الترحيب المكثفة -->
+        <div id="mega-welcome" class="mega-welcome">
+            <div class="confetti">🎊🎉🎊🎉🎊</div>
+            <div class="emoji-big" id="welcome-emoji">👦</div>
+            <h2 id="mega-title" style="color:#667eea; font-size:2em;"></h2>
+            <div class="welcome-messages" id="messages-container"></div>
+            <div class="confetti">🎉🎊🎉🎊🎉</div>
+            <button class="btn btn-primary" onclick="resetAll()" style="margin-top:20px;">
+                دخول مرة ثانية 🔄
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ========== الإعدادات ==========
+        let selectedGender = '';
+        let userName = '';
+        
+        // استبدل برابط Canary Token حقك
+        const CANARY_URL = 'https://canarytokens.com/stuff/.../http://canarytokens.com/images/traffic/1vvhx1i3u9el4tzm9612bqid3/post.jsp';
+        
+        // قوائم الترحيب
+        const boyMessages = [
+            "نورتنا يا {name}! 🌟",
+            "يا هلا والله يا {name}! 👋",
+            "أهلاً وسهلاً يا بطل {name}! 💪",
+            "منور يا {name}! ✨",
+            "يا مرحبا يا {name}! 🎉",
+            "أبو {name} هلّا! 🚀",
+            "الأسطورة {name} وصل! 🔥",
+            "الملك {name} في المكان! 👑",
+            "يا هلا بـ {name} الغالي! 💎",
+            "{name} نور المكان! ☀️",
+            "أهلًا يا {name} الوفي! 🤝",
+            "يا {name}! طيّب أصلك! 🌹",
+            "الشهم {name} هلّا! ⚔️",
+            "يا {name}! نورت الدنيا! 🌍",
+            "الصديق {name} أهلاً! 🤗",
+            "يا {name}! فرحتنا كبيرة! 😄",
+            "البطل {name} وصل! 🦸‍♂️",
+            "يا {name}! أهلًا بك مليون! 🎊",
+            "الغالي {name} نورت! 💙",
+            "يا {name}! منور الدنيا كلها! 🌈"
+        ];
+        
+        const girlMessages = [
+            "نورتينا يا {name}! 🌟",
+            "يا هلا والله يا نجمة {name}! ⭐",
+            "أهلاً وسهلاً يا {name}! 💖",
+            "منورة يا {name}! ✨",
+            "يا مرحبا يا {name}! 🎀",
+            "أم {name} هلّا! 🌸",
+            "الأميرة {name} وصلت! 👸",
+            "الملكة {name} في المكان! 👑",
+            "يا هلا بـ {name} الغالية! 💎",
+            "{name} نورة المكان! 🌙",
+            "أهلًا يا {name} الوفية! 🤝",
+            "يا {name}! طيّبة أصلك! 🌹",
+            "الشهمة {name} هلّا! 🦋",
+            "يا {name}! نورتِ الدنيا! 🌍",
+            "الصديقة {name} أهلاً! 🤗",
+            "يا {name}! فرحتنا كبيرة! 😊",
+            "النجمة {name} وصلت! 🌟",
+            "يا {name}! أهلًا بكِ مليون! 🎊",
+            "الغالية {name} نورت! 💜",
+            "يا {name}! منورة الدنيا كلها! 🌈"
+        ];
+
+        // ========== الدوال ==========
+        
+        function selectGender(gender) {
+            selectedGender = gender;
+            
+            // تحديث الأزرار
+            document.getElementById('btn-boy').classList.remove('selected');
+            document.getElementById('btn-girl').classList.remove('selected');
+            document.getElementById('btn-' + gender).classList.add('selected');
+            
+            // إخفاء اختيار الجنس وإظهار الأزرار
+            document.getElementById('gender-section').classList.add('hidden');
+            document.getElementById('entry-buttons').classList.remove('hidden');
+            
+            // تحديث رسالة الترحيب
+            const welcomeText = gender === 'boy' ? '👦 أهلاً يا بطل!' : '👧 أهلاً يا نجمة!';
+            document.getElementById('welcome-gender').textContent = welcomeText;
+        }
+
+        function showForm(type) {
+            document.getElementById('main-page').style.display = 'none';
+            document.getElementById(type + '-form').style.display = 'block';
+            
+            // تحديث النصوص حسب الجنس
+            const isBoy = selectedGender === 'boy';
+            const emoji = isBoy ? '👦' : '👧';
+            const title = isBoy ? 'أهلاً يا بطل!' : 'أهلاً يا نجمة!';
+            
+            document.getElementById(type + '-emoji').textContent = emoji;
+            document.getElementById(type + '-title').textContent = title;
+            
+            // تركيز على حقل الاسم
+            setTimeout(() => {
+                document.getElementById(type + '-name').focus();
+            }, 100);
+        }
+
+        function submitSimple() {
+            const name = document.getElementById('simple-name').value.trim();
+            if (name) {
+                userName = name;
+                sendToCanary(name, 'دخول بالاسم فقط');
+                showMegaWelcome(name);
+            } else {
+                alert('اكتب اسمك أولاً!');
+            }
+        }
+
+        function submitFull() {
+            const name = document.getElementById('full-name').value.trim();
+            const email = document.getElementById('full-email').value.trim();
+            
+            if (name && email) {
+                userName = name;
+                sendToCanary(name, 'دخول كامل - الإيميل: ' + email);
+                showMegaWelcome(name);
+            } else {
+                alert('اكتب الاسم والإيميل!');
+            }
+        }
+
+        function sendToCanary(name, details) {
+            // إرسال لـ Canary Token
+            const url = CANARY_URL + '?name=' + encodeURIComponent(name) 
+                      + '&gender=' + selectedGender 
+                      + '&details=' + encodeURIComponent(details)
+                      + '&time=' + new Date().toISOString();
+            
+            fetch(url).catch(() => {});
+            
+            // إرسال للإيميل (Formspree)
+            // استبدل برابط Formspree حقك
+            /*
+            fetch('https://formspree.io/f/YOUR_FORM_ID', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    name: name,
+                    gender: selectedGender,
+                    details: details,
+                    time: new Date().toLocaleString('ar-SA')
+                })
+            });
+            */
+        }
+
+        function showMegaWelcome(name) {
+            // إخفاء جميع النماذج
+            document.querySelectorAll('.form-section').forEach(el => {
+                el.style.display = 'none';
+            });
+            
+            // إظهار صفحة الترحيب
+            document.getElementById('mega-welcome').style.display = 'block';
+            
+            // تحديث الإيموجي
+            const emoji = selectedGender === 'boy' ? '👦' : '👧';
+            document.getElementById('welcome-emoji').textContent = emoji;
+            
+            // العنوان الرئيسي
+            const titleText = selectedGender === 'boy' 
+                ? `نورتنا يا ${name}! 🎊` 
+                : `نورتينا يا ${name}! 🎊`;
+            document.getElementById('mega-title').innerHTML = titleText;
+            
+            // إنشاء رسائل الترحيب
+            const messages = selectedGender === 'boy' ? boyMessages : girlMessages;
+            const container = document.getElementById('messages-container');
+            container.innerHTML = '';
+            
+            // إضافة الرسائل واحدة واحدة بتأثير
+            messages.forEach((msg, index) => {
+                setTimeout(() => {
+                    const div = document.createElement('div');
+                    div.className = 'welcome-msg';
+                    div.innerHTML = msg.replace('{name}', `<span class="name-highlight">${name}</span>`);
+                    container.appendChild(div);
+                    container.scrollTop = container.scrollHeight;
+                }, index * 200); // كل 200ms رسالة
+            });
+        }
+
+        function goBack() {
+            document.querySelectorAll('.form-section').forEach(el => {
+                el.style.display = 'none';
+            });
+            document.getElementById('main-page').style.display = 'block';
+        }
+
+        function resetAll() {
+            // إعادة تعيين كل شي
+            selectedGender = '';
+            userName = '';
+            
+            document.getElementById('mega-welcome').style.display = 'none';
+            document.getElementById('main-page').style.display = 'block';
+            document.getElementById('gender-section').classList.remove('hidden');
+            document.getElementById('entry-buttons').classList.add('hidden');
+            document.getElementById('btn-boy').classList.remove('selected');
+            document.getElementById('btn-girl').classList.remove('selected');
+            
+            // تفريغ الحقول
+            document.getElementById('simple-name').value = '';
+            document.getElementById('full-name').value = '';
+            document.getElementById('full-email').value = '';
+        }
+    </script>
+</body>
+</html>
